@@ -49,9 +49,6 @@ class AuthController extends Controller
             ], 401);
         }
 
-        // Revoke existing tokens for a clean session (optional but recommended)
-        $user->tokens()->delete();
-
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
