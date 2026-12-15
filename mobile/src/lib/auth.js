@@ -1,0 +1,51 @@
+import * as SecureStore from 'expo-secure-store';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { api, setOnExpired } from './api';
+
+const AuthContext = createContext(null);
+export const useAuth = () => useContext(AuthContext);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  async function restore() {
+    setLoading(true);
+    setError('');
+    try {
+      if (await SecureStore.getItemAsync('token')) setUser((await api('/user')).user);
+    } catch (e) {
+      if (e.status !== 401) setError(e.message);
+    }
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    setOnExpired(() => setUser(null));
+    restore();
+  }, []);
+
+  // path is '/login' or '/register'; both return { user, token }.
+  async function signIn(path, body) {
+    const data = await api(path, { method: 'POST', body });
+    await SecureStore.setItemAsync('token', data.token);
+    setUser(data.user);
+  }
+
+  async function logout() {
+    try {
+      await api('/logout', { method: 'POST' });
+    } catch {
+      // Still sign out on this phone if the server is unreachable.
+    }
+    await SecureStore.deleteItemAsync('token');
+    setUser(null);
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, loading, error, restore, signIn, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
