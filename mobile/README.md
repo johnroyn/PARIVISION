@@ -53,31 +53,4 @@ To learn more about developing your project with Expo, look at the following res
 Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions
-## Mobile App (`mobile/`)
 
-React Native (Expo SDK 58) app that uses the same Laravel API.
-
-```bash
-cd backend && composer install && php artisan migrate && php artisan serve --host=0.0.0.0 --port=8000
-cd mobile && npm install && npx expo start -c
-```
-
-Copy `mobile/.env.example` to `mobile/.env` and set your PC's IP address.
-
-### API endpoints
-
-Send `Accept: application/json`. Protected routes also need `Authorization: Bearer <token>`.
-
-| Method | Route | Payload | Returns | Protected |
-|---|---|---|---|---|
-| POST | /api/register | name, email, password, password_confirmation | message, user, token (201) | No |
-| POST | /api/login | email, password | message, user, token | No |
-| GET | /api/user | - | user | Yes |
-| POST | /api/logout | - | message | Yes |
-| GET | /api/tasks | - | tasks | Yes |
-| POST | /api/tasks | title, description (optional) | task (201) | Yes |
-| GET | /api/tasks/{id} | - | task | Yes |
-| PATCH | /api/tasks/{id} | status: pending or done | task | Yes |
-
-Errors: 401 not logged in or wrong password, 404 not found or not yours, 422 validation (`message`, `errors`).
