@@ -26,7 +26,7 @@ export async function api(path, { method = 'GET', body } = {}) {
       await SecureStore.deleteItemAsync('token');
       onExpired();
     }
-    // Laravel sends validation problems as { errors: { field: [messages] } }.
+    // Laravel sends validation problems as { errors: { field: [messages] } }
     const details = Object.values(data?.errors ?? {}).flat().join('\n');
     throw { status: res.status, message: details || data?.message || 'Request failed.' };
   }
