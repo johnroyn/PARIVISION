@@ -21,7 +21,7 @@ export default function Tasks() {
     setLoading(false);
   }, []);
 
-  // Reload every time this screen is shown again.
+  // Reload every time this screen is shown again
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   async function refresh() {
@@ -56,3 +56,4 @@ export default function Tasks() {
     </View>
   );
 }
+
