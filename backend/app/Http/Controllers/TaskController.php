@@ -34,8 +34,19 @@ class TaskController extends Controller
     public function update(Request $request, string $id)
     {
         $task = $request->user()->tasks()->findOrFail($id);
-        $task->update($request->validate(['status' => ['required', 'in:pending,done']]));
+        $task->update($request->validate([
+            'title' => ['sometimes', 'required', 'string', 'max:100'],
+            'description' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'status' => ['sometimes', 'required', 'in:pending,done'],
+        ]));
 
         return response()->json(['task' => $task]);
+    }
+
+    public function destroy(Request $request, string $id)
+    {
+        $request->user()->tasks()->findOrFail($id)->delete();
+
+        return response()->json(['message' => 'Task deleted']);
     }
 }
