@@ -10,6 +10,7 @@ export default function Tasks() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
+  const [filter, setFilter] = useState('all');
 
   const load = useCallback(async () => {
     try {
@@ -21,7 +22,7 @@ export default function Tasks() {
     setLoading(false);
   }, []);
 
-  // Reload every time this screen is shown again
+  // Reload every time this screen is shown again.
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   async function refresh() {
@@ -30,22 +31,35 @@ export default function Tasks() {
     setRefreshing(false);
   }
 
+  const shown = filter === 'all' ? tasks : tasks.filter((t) => t.status === filter);
+
   if (loading) return <ActivityIndicator style={{ flex: 1 }} size="large" />;
 
   return (
     <View style={s.screen}>
       <FlatList
-        data={tasks}
+        data={shown}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={s.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
         ListHeaderComponent={
           <View style={{ gap: 8 }}>
             <Button title="New task" onPress={() => router.push('/tasks/new')} />
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {['all', 'pending', 'done'].map((f) => (
+                <Pressable
+                  key={f}
+                  onPress={() => setFilter(f)}
+                  style={{ paddingVertical: 6, paddingHorizontal: 14, borderRadius: 16, backgroundColor: filter === f ? '#4338ca' : '#e3e7ee' }}
+                >
+                  <Text style={{ color: filter === f ? '#fff' : '#172033', textTransform: 'capitalize' }}>{f}</Text>
+                </Pressable>
+              ))}
+            </View>
             {!!error && <Text style={s.error}>{error} Pull down to retry.</Text>}
           </View>
         }
-        ListEmptyComponent={!error && <Text style={s.text}>No tasks yet. Tap “New task” to add one.</Text>}
+        ListEmptyComponent={!error && <Text style={s.text}>{filter === 'all' ? 'No tasks yet. Tap “New task” to add one.' : `No ${filter} tasks.`}</Text>}
         renderItem={({ item }) => (
           <Pressable style={s.card} onPress={() => router.push(`/tasks/${item.id}`)}>
             <Text style={s.title}>{item.title}</Text>
@@ -56,4 +70,3 @@ export default function Tasks() {
     </View>
   );
 }
-
