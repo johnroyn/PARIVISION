@@ -4,14 +4,14 @@ import { AuthProvider, useAuth } from '../lib/auth';
 import { Button, s } from '../lib/ui';
 
 function Screens() {
-  const { user, loading, error, restore } = useAuth();
+  const { user, loading, error, retry } = useAuth();
 
   if (loading) return <ActivityIndicator style={{ flex: 1 }} size="large" />;
   if (error) {
     return (
       <View style={[s.screen, s.content, { justifyContent: 'center' }]}>
         <Text style={s.error}>{error}</Text>
-        <Button title="Try again" onPress={restore} />
+        <Button title="Try again" onPress={retry} />
       </View>
     );
   }
@@ -21,6 +21,7 @@ function Screens() {
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="tasks/new" options={{ title: 'New task' }} />
+        <Stack.Screen name="tasks/edit" options={{ title: 'Edit task' }} />
         <Stack.Screen name="tasks/[id]" options={{ title: 'Task details' }} />
       </Stack.Protected>
       <Stack.Protected guard={!user}>

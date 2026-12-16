@@ -11,8 +11,6 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState('');
 
   async function restore() {
-    setLoading(true);
-    setError('');
     try {
       if (await SecureStore.getItemAsync('token')) setUser((await api('/user')).user);
     } catch (e) {
@@ -21,8 +19,16 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }
 
+  async function retry() {
+    setLoading(true);
+    setError('');
+    await restore();
+  }
+
   useEffect(() => {
     setOnExpired(() => setUser(null));
+    // Hydrate the session from SecureStore and the API once on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     restore();
   }, []);
 
@@ -44,7 +50,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, restore, signIn, logout }}>
+    <AuthContext.Provider value={{ user, loading, error, restore, retry, signIn, logout }}>
       {children}
     </AuthContext.Provider>
   );
