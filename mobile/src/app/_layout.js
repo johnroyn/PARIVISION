@@ -20,9 +20,15 @@ function Screens() {
     <Stack>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+<<<<<<< HEAD
         <Stack.Screen name="tasks/new" options={{ title: "New task" }} />
         <Stack.Screen name="tasks/edit" options={{ title: "Edit task" }} />
         <Stack.Screen name="tasks/[id]" options={{ title: "Task details" }} />
+=======
+        <Stack.Screen name="tasks/new" options={{ title: 'New task' }} />
+        <Stack.Screen name="tasks/edit" options={{ title: 'Edit task' }} />
+        <Stack.Screen name="tasks/[id]" options={{ title: 'Task details' }} />
+>>>>>>> d57dc84b16e26c959bd3f4765ef0882afef3f3b7
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" options={{ title: "Log in" }} />
