@@ -20,6 +20,7 @@ PARIVISION/
 ├── backend/     Laravel API, Sanctum auth, tasks table and endpoints
 ├── mobile/      Expo / React Native companion app
 ├── frontend/    React web dashboard (optional)
+├── .gitignore
 └── README.md
 ```
 
@@ -191,10 +192,11 @@ curl -X PATCH http://127.0.0.1:8000/api/tasks/1 \
 
 ## Verification
 
-- Backend: migrations run cleanly and all auth/task endpoints were exercised with
-  two users, including ownership, validation, edit, status, and delete cases.
-- Mobile: `npx expo lint` passes, and `npx expo export --platform web` bundles all
-  routes successfully.
+- Backend: migrations and route registration pass. PHPUnit requires a
+  `phpunit.xml.dist` file to run the test suite.
+- Frontend: `npm run build` produces the Vite production bundle successfully.
+- Mobile: Expo lint and TypeScript checks pass, and
+  `npx expo export --platform android` bundles the app successfully.
 - Physical-device checklist: register, log in, create a task, edit it, mark it
   done, filter Pending/Done, delete it, pull to refresh, and confirm a server
   outage shows a friendly error.
