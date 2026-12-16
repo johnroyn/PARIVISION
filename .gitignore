@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # OS / Editor
 .DS_Store
 Thumbs.db
@@ -9,19 +8,25 @@ Thumbs.db
 
 # Logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
 
-# Root Node (if present)
+# Node / Expo
 node_modules/
 dist/
+web-build/
+.expo/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Environment files
 .env
 .env.local
 .env.*.local
 !.env.example
 
-# Backend (Laravel)
+# Laravel backend
 backend/vendor/
 backend/.env
 backend/.env.backup
@@ -34,7 +39,7 @@ backend/public/storage
 backend/.phpunit.result.cache
 backend/.phpunit.cache
 
-# Frontend (React + Vite)
+# React web frontend
 frontend/node_modules/
 frontend/dist/
 frontend/dist-ssr/
@@ -43,51 +48,24 @@ frontend/.env.local
 frontend/.env.*.local
 !frontend/.env.example
 
-# Coverage / misc
+# Expo mobile app
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/.env
+mobile/.env.local
+mobile/.env.*.local
+!mobile/.env.example
+mobile/ios/
+mobile/android/
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/*.orig.*
+
+# Test / coverage
 coverage/
 *.local
-=======
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
-node_modules/
-
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
->>>>>>> 1d9f518a7f00a71dd19128065ae4d3eff5d83abd

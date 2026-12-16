@@ -23,6 +23,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     setOnExpired(() => setUser(null));
+    // Hydrate the session from SecureStore and the API once on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     restore();
   }, []);
 
