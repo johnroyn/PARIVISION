@@ -1,7 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
-const icon = (name) => ({ color, size }) => <Ionicons name={name} color={color} size={size} />;
+const icon = (name) =>
+  function TabIcon({ color, size }) {
+    return <Ionicons name={name} color={color} size={size} />;
+  };
 
 export default function TabLayout() {
   return (
